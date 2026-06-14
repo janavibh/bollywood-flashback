@@ -1,16 +1,82 @@
-# React + Vite
+# Web Development Project 2 - *Bollywood Flashback*
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Submitted by: Janavi Bhalala
 
-Currently, two official plugins are available:
+This web app: Bollywood Flashback is a fun flashcard guessing game where users test their Bollywood movie knowledge by guessing the movie from clues, iconic moments, and plot hints. Users can click a card to flip between the clue and the answer, then click a button to get a random new movie card.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Time spent: **3** hours spent in total
 
-## React Compiler
+## Required Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The following **required** functionality is completed:
 
-## Expanding the ESLint configuration
+* [x] **The app displays the title of the card set, a short description, and the total number of cards**
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+  * [x] Title of card set is displayed
+  * [x] A short description of the card set is displayed
+  * [x] A list of card pairs is created
+  * [x] The total number of cards in the set is displayed
+
+* [x] **A single card at a time is displayed**
+
+  * [x] A single card is displayed at a time
+  * [x] Only one half of the information pair is displayed at a time
+
+* [x] **Clicking on the card flips the card over, showing the corresponding component of the information pair**
+
+  * [x] Clicking on a card flips it over, showing the back with corresponding information
+  * [x] Clicking on a flipped card again flips it back, showing the front
+
+* [x] **Clicking the next button displays a random new card**
+
+  * [x] The next card is selected at random instead of sequential order
+
+## Stretch Features
+
+The following **optional** features are implemented:
+
+* [ ] Cards contain images in addition to or in place of text
+* [x] Cards have different visual styles such as color based on their category
+
+  * [x] Cards have different border colors based on difficulty: Easy, Medium, or Hard
+
+## Additional Features
+
+The following **additional** features are implemented:
+
+* [x] Added a Bollywood/movie-night inspired visual theme.
+* [x] Added difficulty labels to each flashcard.
+* [x] Added hover effects and smooth visual transitions.
+* [x] The card resets to the clue side whenever a new random card is shown.
+
+## Video Walkthrough
+
+Here's a walkthrough of implemented required features:
+
+<img src='walkthrough.gif' title='Video Walkthrough' width='600' alt='Video Walkthrough' />
+
+GIF created with **ezGIF**.
+
+## Notes
+
+One challenge I encountered was making sure the next button selected a random card instead of simply moving through the cards in order. I solved this by generating a random index and checking that it was not the same as the current card.
+
+Another challenge was keeping the flashcard behavior clear for the user. I added labels for the clue side and answer side, as well as a short tap hint so users know they can click the card to flip it.
+
+## License
+
+```
+Copyright 2026 Janavi Bhalala
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+```
