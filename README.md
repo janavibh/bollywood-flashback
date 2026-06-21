@@ -45,7 +45,7 @@ Here's a walkthrough of implemented required features:
 
 <img src='walkthrough.gif' title='Video Walkthrough' width='600' alt='Video Walkthrough' />
 
-GIF created with **Kap**.
+GIF created with **ezGIF.com**.
 
 ## Notes
 
