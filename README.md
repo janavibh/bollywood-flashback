@@ -1,53 +1,43 @@
-# Web Development Project 2 - *Bollywood Flashback*
+# Web Development Project 3 - *Bollywood Flashback: Flashcards Part 2*
 
-Submitted by: Janavi Bhalala
+Submitted by: **Janavi Bhalala**
 
-This web app: Bollywood Flashback is a fun flashcard guessing game where users test their Bollywood movie knowledge by guessing the movie from clues, iconic moments, and plot hints. Users can click a card to flip between the clue and the answer, then click a button to get a random new movie card.
+This web app: **Bollywood Flashback is an interactive Bollywood movie flashcard game where users guess the movie title from clues, submit answers, receive feedback, flip cards to reveal answers, and move forward or backward through the card set.**
 
-Time spent: **3** hours spent in total
+Time spent: **2** hours spent in total
 
 ## Required Features
 
 The following **required** functionality is completed:
 
-* [x] **The app displays the title of the card set, a short description, and the total number of cards**
+  * [x] **The user can submit a guess into an input box before seeing the flipside of a card**
 
-  * [x] Title of card set is displayed
-  * [x] A short description of the card set is displayed
-  * [x] A list of card pairs is created
-  * [x] The total number of cards in the set is displayed
+  * [x] Application features a clearly labeled input box with a submit button where users can type in a guess
+  * [x] Clicking on the submit button with an incorrect answer shows visual feedback that it is wrong
+  * [x] Clicking on the submit button with a correct answer shows visual feedback that it is correct
 
-* [x] **A single card at a time is displayed**
-
-  * [x] A single card is displayed at a time
-  * [x] Only one half of the information pair is displayed at a time
-
-* [x] **Clicking on the card flips the card over, showing the corresponding component of the information pair**
-
-  * [x] Clicking on a card flips it over, showing the back with corresponding information
-  * [x] Clicking on a flipped card again flips it back, showing the front
-
-* [x] **Clicking the next button displays a random new card**
-
-  * [x] The next card is selected at random instead of sequential order
+  * [x] **The user can navigate through an ordered list of cards**
+  * [x] A forward/next button displayed on the card navigates to the next card in a set sequence when clicked
+  * [x] A previous/back button displayed on the card returns to the previous card in the set sequence when clicked
+  * [x] Both the next and back buttons have a visual indication that the user is at the beginning or end of the list, preventing wrap-around navigation
 
 ## Stretch Features
 
 The following **optional** features are implemented:
 
-* [ ] Cards contain images in addition to or in place of text
+* [ ] A shuffle button is available to randomize the order of the cards
+* [ ] A user's answer may be counted as correct even when it is slightly different from the target answer
 * [x] Cards have different visual styles such as color based on their category
-
-  * [x] Cards have different border colors based on difficulty: Easy, Medium, or Hard
+* [x] Cards have different border colors based on difficulty: Easy, Medium, or Hard
 
 ## Additional Features
 
 The following **additional** features are implemented:
 
-* [x] Added a Bollywood/movie-night inspired visual theme.
-* [x] Added difficulty labels to each flashcard.
-* [x] Added hover effects and smooth visual transitions.
-* [x] The card resets to the clue side whenever a new random card is shown.
+* [x] The card resets to the clue side whenever the user navigates to a new card
+* [x] The guess input and feedback message reset when moving to another card
+* [x] A card progress indicator shows the current card number out of the total number of cards
+* [x] The app continues the Bollywood/movie-night visual theme from Part 1
 
 ## Video Walkthrough
 
@@ -55,13 +45,13 @@ Here's a walkthrough of implemented required features:
 
 <img src='walkthrough.gif' title='Video Walkthrough' width='600' alt='Video Walkthrough' />
 
-GIF created with **ezGIF**.
+GIF created with **Kap**.
 
 ## Notes
 
-One challenge I encountered was making sure the next button selected a random card instead of simply moving through the cards in order. I solved this by generating a random index and checking that it was not the same as the current card.
+One challenge I encountered was changing the app from showing random cards in Part 1 to moving through the cards in an ordered sequence for Part 2. I solved this by tracking the current card index with state and creating separate functions for the next and back buttons.
 
-Another challenge was keeping the flashcard behavior clear for the user. I added labels for the clue side and answer side, as well as a short tap hint so users know they can click the card to flip it.
+Another challenge was making sure each card started fresh when the user navigated to a new one. I added reset behavior so the card flips back to the clue side, clears the input, and removes previous feedback.
 
 ## License
 
