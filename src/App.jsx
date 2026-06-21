@@ -54,25 +54,61 @@ const cards = [
   },
 ];
 
+function normalizeAnswer(text) {
+  return text.toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
 function App() {
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
+  const [guess, setGuess] = useState('');
+  const [feedback, setFeedback] = useState('');
 
   const currentCard = cards[currentCardIndex];
+  const isFirstCard = currentCardIndex === 0;
+  const isLastCard = currentCardIndex === cards.length - 1;
 
   function handleFlip() {
     setIsFlipped(!isFlipped);
   }
 
-  function getRandomCard() {
-    let randomIndex = Math.floor(Math.random() * cards.length);
+  function handleGuessChange(event) {
+    setGuess(event.target.value);
+  }
 
-    while (randomIndex === currentCardIndex && cards.length > 1) {
-      randomIndex = Math.floor(Math.random() * cards.length);
+  function handleSubmitGuess(event) {
+    event.preventDefault();
+
+    if (guess.trim() === '') {
+      setFeedback('Type a guess first 🎬');
+      return;
     }
 
-    setCurrentCardIndex(randomIndex);
+    if (normalizeAnswer(guess) === normalizeAnswer(currentCard.answer)) {
+      setFeedback('Correct! You know your Bollywood movies 🎉');
+    } else {
+      setFeedback('Not quite — try again before flipping the card 🍿');
+    }
+  }
+
+  function resetCardState() {
     setIsFlipped(false);
+    setGuess('');
+    setFeedback('');
+  }
+
+  function goToNextCard() {
+    if (!isLastCard) {
+      setCurrentCardIndex(currentCardIndex + 1);
+      resetCardState();
+    }
+  }
+
+  function goToPreviousCard() {
+    if (!isFirstCard) {
+      setCurrentCardIndex(currentCardIndex - 1);
+      resetCardState();
+    }
   }
 
   return (
@@ -84,7 +120,9 @@ function App() {
           Test your Bollywood knowledge by guessing the movie from clues,
           iconic moments, and dramatic plot hints.
         </p>
-        <p className="card-count">Number of cards: {cards.length}</p>
+        <p className="card-count">
+          Number of cards: {cards.length} | Card {currentCardIndex + 1} of {cards.length}
+        </p>
       </section>
 
       <section className="flashcard-section">
@@ -98,9 +136,49 @@ function App() {
           <p className="tap-hint">Click card to flip</p>
         </div>
 
-        <button className="next-button" onClick={getRandomCard}>
-          Next Movie
-        </button>
+        <form className="guess-form" onSubmit={handleSubmitGuess}>
+          <label htmlFor="guess-input">Your movie guess:</label>
+          <div className="guess-row">
+            <input
+              id="guess-input"
+              type="text"
+              value={guess}
+              onChange={handleGuessChange}
+              placeholder="Type the Bollywood movie name..."
+            />
+            <button type="submit" className="submit-button">
+              Submit Guess
+            </button>
+          </div>
+        </form>
+
+        {feedback && (
+          <p
+            className={`feedback ${
+              feedback.startsWith('Correct') ? 'correct' : 'incorrect'
+            }`}
+          >
+            {feedback}
+          </p>
+        )}
+
+        <div className="navigation-buttons">
+          <button
+            className="nav-button"
+            onClick={goToPreviousCard}
+            disabled={isFirstCard}
+          >
+            Back
+          </button>
+
+          <button
+            className="nav-button"
+            onClick={goToNextCard}
+            disabled={isLastCard}
+          >
+            Next
+          </button>
+        </div>
       </section>
     </div>
   );

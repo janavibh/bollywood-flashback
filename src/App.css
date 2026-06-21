@@ -18,7 +18,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 36px;
+  gap: 28px;
   padding: 40px 20px;
   text-align: center;
 }
@@ -58,12 +58,12 @@ h1 {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
 .flashcard {
   width: min(680px, 90vw);
-  min-height: 320px;
+  min-height: 300px;
   padding: 36px;
   border-radius: 28px;
   background: linear-gradient(135deg, #ff4d6d, #7b2cbf);
@@ -138,10 +138,41 @@ h1 {
   opacity: 0.85;
 }
 
-.next-button {
+.guess-form {
+  width: min(680px, 90vw);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guess-form label {
+  color: #ffd166;
+  font-weight: 800;
+}
+
+.guess-row {
+  display: flex;
+  gap: 12px;
+}
+
+.guess-row input {
+  flex: 1;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  padding: 14px 18px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.guess-row input:focus {
+  border-color: #ffd166;
+}
+
+.submit-button,
+.nav-button {
   border: none;
   border-radius: 999px;
-  padding: 15px 30px;
+  padding: 14px 24px;
   background: #ffd166;
   color: #27103f;
   font-weight: 900;
@@ -150,12 +181,47 @@ h1 {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
   transition:
     transform 0.2s ease,
-    background 0.2s ease;
+    background 0.2s ease,
+    opacity 0.2s ease;
 }
 
-.next-button:hover {
+.submit-button:hover,
+.nav-button:hover:not(:disabled) {
   transform: translateY(-3px);
   background: #ffe08a;
+}
+
+.feedback {
+  width: min(680px, 90vw);
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 16px;
+  font-weight: 900;
+}
+
+.feedback.correct {
+  background: rgba(144, 241, 239, 0.2);
+  color: #90f1ef;
+  border: 2px solid #90f1ef;
+}
+
+.feedback.incorrect {
+  background: rgba(239, 71, 111, 0.2);
+  color: #ffb3c1;
+  border: 2px solid #ef476f;
+}
+
+.navigation-buttons {
+  display: flex;
+  gap: 16px;
+}
+
+.nav-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: #c7c7c7;
+  color: #555;
+  transform: none;
 }
 
 @media (max-width: 600px) {
@@ -174,5 +240,19 @@ h1 {
 
   .flashcard h2 {
     font-size: 1.45rem;
+  }
+
+  .guess-row {
+    flex-direction: column;
+  }
+
+  .submit-button,
+  .nav-button {
+    width: 100%;
+  }
+
+  .navigation-buttons {
+    width: min(680px, 90vw);
+    flex-direction: column;
   }
 }
